@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎬 تطبيق TON</title>
+<style>
+body {
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+    display:flex;
+    justify-content:center;
+    padding:20px 0;
+}
+.container {
+    width:360px;
+    background:white;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+}
+.header {
+    background:#007BFF;
+    color:white;
+    padding:15px;
+    font-size:18px;
+    text-align:center;
+}
+.user-balance {
+    text-align:center;
+    padding:10px;
+    border-bottom:1px solid #e0e0e0;
+    font-weight:bold;
+    font-size:16px;
+}
+.card {
+    background:#fff;
+    margin:10px 15px;
+    padding:15px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+.card h3 {
+    margin:0 0 10px 0;
+    font-size:14px;
+    color:#333;
+}
+.progress-bar {
+    background:#e0e0e0;
+    border-radius:10px;
+    height:10px;
+    width:100%;
+    margin-top:8px;
+}
+.progress {
+    background:#4caf50;
+    height:10px;
+    border-radius:10px;
+    width:0%;
+    transition:width 0.5s;
+}
+.daily-task {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:8px 0;
+}
+.daily-task button {
+    padding:5px 10px;
+    border:none;
+    border-radius:10px;
+    background:#007BFF;
+    color:white;
+    cursor:pointer;
+    font-size:12px;
+}
+.refer-btn {
+    background:#1DA1F2;
+    color:white;
+    font-weight:bold;
+    padding:10px;
+    border-radius:15px;
+    text-align:center;
+    cursor:pointer;
+    margin-top:10px;
+}
+.bottom-nav {
+    display:flex;
+    justify-content:space-around;
+    background:#fff;
+    padding:10px 0;
+    border-top:1px solid #ccc;
+}
+.bottom-nav div {
+    text-align:center;
+    font-size:12px;
+    color:#555;
+    cursor:pointer;
+}
+.bottom-nav div.active {
+    color:#007BFF;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">🎬 تطبيق TON</div>
+    
+    <div class="user-balance" id="userBalance">
+        @example_user — 78285.5 SHIB
+    </div>
+
+    <!-- Today's Ad Tasks -->
+    <div class="card">
+        <h3>Today's Ad Tasks</h3>
+        <div>Total Tasks: 50</div>
+        <div>Completed: <span id="completed">20</span></div>
+        <div>Remaining: <span id="remaining">30</span></div>
+        <div class="progress-bar"><div class="progress" id="progress"></div></div>
+    </div>
+
+    <!-- Daily Tasks -->
+    <div class="card">
+        <h3>Daily Tasks</h3>
+        <div class="daily-task">
+            <span>Earn more SHIB (Reward: 30.00 SHIB)</span>
+            <div>
+                <button id="joinBtn">Join</button>
+                <button id="verifyBtn">Verify</button>
+            </div>
+        </div>
+        <div class="daily-task">
+            <span>Sponsor Channel</span>
+            <button id="sponsorBtn">Join</button>
+        </div>
+        <div class="refer-btn" id="referBtn">Refer & Earn</div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <div class="bottom-nav">
+        <div class="active">Home</div>
+        <div>Earn</div>
+        <div>Withdraw</div>
+        <div>Profile</div>
+    </div>
+</div>
+
+<script>
+// تحديث شريط التقدم وعدد الإعلانات
+let totalAds = 50;
+let watchedAds = 20; // مثال
+document.getElementById("completed").innerText = watchedAds;
+document.getElementById("remaining").innerText = totalAds - watchedAds;
+document.getElementById("progress").style.width = (watchedAds / totalAds * 100) + "%";
+
+// مثال لأزرار المهام
+document.getElementById("joinBtn").addEventListener('click', ()=>{
+    alert('تم الانضمام!');
+});
+document.getElementById("verifyBtn").addEventListener('click', ()=>{
+    alert('تم التحقق!');
+});
+document.getElementById("sponsorBtn").addEventListener('click', ()=>{
+    alert('تم الانضمام للقناة!');
+});
+document.getElementById("referBtn").addEventListener('click', ()=>{
+    alert('شارك رابط الدعوة الخاص بك!');
+});
+</script>
+
+</body>
+</html>
